@@ -1,0 +1,142 @@
+TxScript MintBull(vault: DestinyVault, amountBullTokensToMint: U256, baseTokenApprovalAmount: U256, interfaceFee: U256) {
+    if(interfaceFee > 0){
+        let recipient = @1CULcAHptZtG2NYfAwLxHQ4Zxqj8TyyLPiLsbakR1ndrZ
+        transferToken!{callerAddress!() -> ALPH: interfaceFee}(callerAddress!(), recipient, ALPH, interfaceFee)
+    }
+    let baseTokenId = vault.getbaseTokenId()
+    vault.mintBullCoin{callerAddress!() -> baseTokenId: baseTokenApprovalAmount}(amountBullTokensToMint)
+}
+
+TxScript MintBear(vault: DestinyVault, amountBearTokensToMint: U256, baseTokenApprovalAmount: U256, interfaceFee: U256) {
+    if(interfaceFee > 0){
+        let recipient = @1CULcAHptZtG2NYfAwLxHQ4Zxqj8TyyLPiLsbakR1ndrZ
+        transferToken!{callerAddress!() -> ALPH: interfaceFee}(callerAddress!(), recipient, ALPH, interfaceFee)
+    }
+    let baseTokenId = vault.getbaseTokenId()
+    vault.mintBearCoin{callerAddress!() -> baseTokenId: baseTokenApprovalAmount}(amountBearTokensToMint)
+}
+
+TxScript BurnBull(vault: DestinyVault, amountBullTokensToBurn: U256, interfaceFee: U256) {
+    if(interfaceFee > 0){
+        let recipient = @1CULcAHptZtG2NYfAwLxHQ4Zxqj8TyyLPiLsbakR1ndrZ
+        transferToken!{callerAddress!() -> ALPH: interfaceFee}(callerAddress!(), recipient, ALPH, interfaceFee)
+    }
+    let bullTokenId = vault.getbullTokenId()
+    vault.burnBullCoin{callerAddress!() -> bullTokenId: amountBullTokensToBurn}(amountBullTokensToBurn)
+}
+
+TxScript BurnBear(vault: DestinyVault, amountBearTokensToBurn: U256, interfaceFee: U256) {
+    if(interfaceFee > 0){
+        let recipient = @1CULcAHptZtG2NYfAwLxHQ4Zxqj8TyyLPiLsbakR1ndrZ
+        transferToken!{callerAddress!() -> ALPH: interfaceFee}(callerAddress!(), recipient, ALPH, interfaceFee)
+    }
+    let bearTokenId = vault.getbearTokenId()
+    vault.burnBearCoin{callerAddress!() -> bearTokenId: amountBearTokensToBurn}(amountBearTokensToBurn)
+}
+
+TxScript Snapshot(vault: DestinyVault) {
+    vault.snapshot{callerAddress!() -> ALPH: dustAmount!()}()    
+}
+
+TxScript Redeem(vault: DestinyVault, amountCoinsToBurn: U256, interfaceFee: U256) {
+    if(interfaceFee > 0){
+        let recipient = @1CULcAHptZtG2NYfAwLxHQ4Zxqj8TyyLPiLsbakR1ndrZ
+        transferToken!{callerAddress!() -> ALPH: interfaceFee}(callerAddress!(), recipient, ALPH, interfaceFee)
+    }
+
+    let aboveThreshold = vault.isAboveThreshold()
+
+    if(aboveThreshold){
+        let bullTokenId = vault.getbullTokenId()
+        vault.redeem{callerAddress!() -> bullTokenId: amountCoinsToBurn}(amountCoinsToBurn)    
+    } else {
+        let bearTokenId = vault.getbearTokenId()
+        vault.redeem{callerAddress!() -> bearTokenId: amountCoinsToBurn}(amountCoinsToBurn)    
+    }
+}
+
+TxScript Initialize(vault: DestinyVault) {
+    vault.initialize()    
+}
+
+TxScript WithdrawProxyFee(proxyFeeContract: ProxyFee, tokenId: ByteVec, amount: U256) {
+    proxyFeeContract.withdrawFee(tokenId, amount)    
+}
+
+TxScript WithdrawFee(feeContract: Fee, tokenId: ByteVec, amount: U256) {
+    feeContract.withdrawFee{callerAddress!() -> ALPH: dustAmount!() + dustAmount!()}(tokenId, amount)    
+}
+
+TxScript ChangeFeeContract(proxyFeeContract: ProxyFee, newFeeContract: ByteVec) {
+    proxyFeeContract.setFeeContract(newFeeContract)    
+}
+
+TxScript ChangeProxyFeeOwner1(proxyFeeContract: ProxyFee, newOwner: Address) {
+    proxyFeeContract.setOwner1(newOwner)    
+}
+
+TxScript ChangeProxyFeeOwner2(proxyFeeContract: ProxyFee, newOwner: Address) {
+    proxyFeeContract.setOwner2(newOwner)    
+}
+
+TxScript UpdateProxyFeePermissions(proxyFeeContract: ProxyFee) {
+    proxyFeeContract.updatePermissionCounter() 
+}
+
+TxScript ChangeVault(factory: DestinyFactory, newTemplateId: ByteVec) {
+    factory.setDestinyVaultTemplateId(newTemplateId)    
+}
+
+TxScript ChangeToken(factory: DestinyFactory, newTemplateId: ByteVec) {
+    factory.setTokenTemplateId(newTemplateId)    
+}
+
+TxScript ChangeProxyFee(factory: DestinyFactory, newTemplateId: ByteVec) {
+    factory.setProxyFeeContract(newTemplateId)    
+}
+
+TxScript ChangeOracle(factory: DestinyFactory, newOracle: IDIAOracle) {
+    factory.setOracle(newOracle)    
+}
+
+TxScript ChangeFee(factory: DestinyFactory, newFee: U256) {
+    factory.setFee(newFee)    
+}
+
+TxScript ChangeMinDevFeeNum(factory: DestinyFactory, newNum: U256) {
+    factory.setMinDevFeeNum(newNum)    
+}
+
+TxScript ChangeSplitFactorNum(factory: DestinyFactory, newNum: U256) {
+    factory.setSplitFactorNum(newNum)    
+}
+
+TxScript ChangeActive(factory: DestinyFactory, isActive: Bool) {
+    factory.setActive(isActive)    
+}
+
+TxScript ChangeMinValueDivisor(factory: DestinyFactory, newMinValueDivisor: U256) {
+    factory.setMinValueDivisor(newMinValueDivisor)    
+}
+
+TxScript ChangeOwner(factory: DestinyFactory, newOwner: Address) {
+    factory.setOwner(newOwner)    
+}
+
+TxScript CreateContract(factory: DestinyFactory, baseTokenId: ByteVec, bullTokenSymbol: ByteVec, bullTokenName: ByteVec,
+    bearTokenSymbol: ByteVec, bearTokenName: ByteVec, thresholdPrice: U256,
+    startTime: U256, deadline: U256, creatorFeeNum: U256,
+    feed: ByteVec, interfaceFee: U256) {
+
+    if(interfaceFee > 0){
+        let recipient = @1CULcAHptZtG2NYfAwLxHQ4Zxqj8TyyLPiLsbakR1ndrZ
+        transferToken!{callerAddress!() -> ALPH: interfaceFee}(callerAddress!(), recipient, ALPH, interfaceFee)
+    }
+
+    let fee = factory.getFee()
+
+    let baseAlphAmount = minimalContractDeposit!() + minimalContractDeposit!() + minimalContractDeposit!()
+
+    factory.createContract{callerAddress!() -> ALPH: baseAlphAmount + fee}(baseTokenId, bullTokenSymbol, bullTokenName,
+    bearTokenSymbol, bearTokenName, thresholdPrice, startTime, deadline, creatorFeeNum, feed)
+}

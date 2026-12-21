@@ -1,0 +1,18 @@
+Abstract Contract DestinyFactoryConstants(){
+    
+    event Creation(creator: Address, fee: U256, contractId: ByteVec, baseTokenId: ByteVec, bullTokenId: ByteVec, bearTokenId: ByteVec, eventTracker: U256)
+
+    const FeeDenom = 1000000
+
+    enum ErrorCodes {
+        NotActive = 0
+        BadTime = 1
+        BadCreatorFee = 2
+        BadDevFee = 3
+        BadSplitFee = 4
+    }
+
+    pub fn getFeeDenom() -> U256 {
+        return FeeDenom
+    }
+}

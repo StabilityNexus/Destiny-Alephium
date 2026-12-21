@@ -1,0 +1,142 @@
+Abstract Contract DestinyGetters(
+    proxyFeeContract: ByteVec,
+    creatorAddress: Address,
+    baseTokenId: ByteVec,
+    bullTokenId: ByteVec,
+    bullTokenTotalSupply: U256,
+    bearTokenId: ByteVec,
+    bearTokenTotalSupply: U256,
+    thresholdPrice: U256,
+    startTime: U256,
+    deadline: U256,
+    oracle: IDIAOracle,
+    feed: ByteVec,
+    creatorFeeNum: U256,
+    minDevFeeNum: U256,
+    splitFactorNum: U256,
+    minRequiredBalance: U256,
+    mut eventTracker: U256,
+    mut isInitialized: Bool,
+    mut bullReserveIn: U256,
+    mut bearReserveIn: U256,
+    mut bullBalance: U256,
+    mut bearBalance: U256,
+    mut accumulatedDevFee: U256,
+    mut accumulatedCreatorFee: U256,
+    mut snapshotTaken: Bool,
+    mut aboveThreshold: Bool
+){
+
+    pub fn getProxyFeeContract() -> ByteVec {
+        return proxyFeeContract
+    }
+
+    pub fn getCreatorAddress() -> Address {
+        return creatorAddress
+    }
+
+    pub fn getbaseTokenId() -> ByteVec {
+        return baseTokenId
+    }
+
+    pub fn getbullTokenId() -> ByteVec {
+        return bullTokenId
+    }
+
+    pub fn getbearTokenId() -> ByteVec {
+        return bearTokenId
+    }
+
+    pub fn getBullTokenTotalSupply() -> U256 {
+        return bullTokenTotalSupply
+    }
+
+    pub fn getBearTokenTotalSupply() -> U256 {
+        return bearTokenTotalSupply
+    }
+
+    pub fn getThresholdPrice() -> U256 {
+        return thresholdPrice
+    }
+
+    pub fn getStartTime() -> U256 {
+        return startTime
+    }
+
+    pub fn getDeadline() -> U256 {
+        return deadline
+    }
+
+    pub fn getOracle() -> IDIAOracle {
+        return oracle
+    }
+
+    pub fn getFeed() -> ByteVec {
+        return feed
+    }
+
+    pub fn getCreatorFeeNum() -> U256 {
+        return creatorFeeNum
+    }
+
+    pub fn getMinDevFeeNum() -> U256 {
+        return minDevFeeNum
+    }
+
+    pub fn getSplitFactorNum() -> U256 {
+        return splitFactorNum
+    }
+
+    pub fn getDevFeeNum() -> U256 {
+        let devFeeNumFromCreatorFeeNum = (creatorFeeNum * splitFactorNum) / FeeDenom
+        if (minDevFeeNum > devFeeNumFromCreatorFeeNum) {
+            return minDevFeeNum
+        } else {
+            return devFeeNumFromCreatorFeeNum
+        }
+    }
+
+    pub fn getIsInitialized() -> Bool {
+        return isInitialized
+    }
+
+    pub fn getBullReserveIn() -> U256 {
+        return bullReserveIn
+    }
+
+    pub fn getBearReserveIn() -> U256 {
+        return bearReserveIn
+    }
+
+    pub fn getMinRequiredBalance() -> U256 {
+        return minRequiredBalance
+    }
+
+    pub fn getEventTracker() -> U256 {
+        return eventTracker
+    }
+
+    pub fn getBullBalance() -> U256 {
+        return bullBalance
+    }
+
+    pub fn getBearBalance() -> U256 {
+        return bearBalance
+    }
+
+    pub fn getAccumulatedDevFee() -> U256 {
+        return accumulatedDevFee
+    }
+
+    pub fn getAccumulatedCreatorFee() -> U256 {
+        return accumulatedCreatorFee
+    }
+
+    pub fn isSnapshotTaken() -> Bool {
+        return snapshotTaken
+    }
+
+    pub fn isAboveThreshold() -> Bool {
+        return aboveThreshold
+    }
+}

@@ -1,0 +1,417 @@
+{
+  "version": "v3.6.4",
+  "name": "DestinyFactory",
+  "bytecode": "0b17114027403e4050405e4070407e4090409e40b040be40d040de40ec40fe410c411e4130413e4150415e416c42ca010000000103d33a6fe20713800f42400200000101000ab4b24513405a7b1600a0044513405a7b010001010008d37980d90fb4a0044513405a7b1600a104010001010005d3be8d23e5b400011600a100010000000103d3f16d4bd9a00002010001010005d34ee7443ab400011600a101010000000103d374e6c6aea00102010001010005d3b5866a00b400011600a102010000000103d3b44e4af4a00202010001010005d3063ecd06b400011600a103010000000103d365648cfaa00302010001010005d304207380b400011600a105010000000103d36638d1f4a00502010000000103d3bc9c38a7a00702010001010005d3d929f7b3b400011600a107010000000103d3d333001fa00802010001010005d3c849f22bb400011600a108010001010005d36bcb8ae6b400011600a106010000000103d37fd3d7daa00602010001010005d3b375c771b400011600a109010000000103d388bbf3e5a00902010000000103d32c94dd72a00a0201030a180040bed34cfa400456170aa0060c7b1606160a340d7b16071606330d7b160813800f42400e2d310e7ba00813800f424032107ba00713800f4240320f7bb4170b1600cd414c0213124a040c0d16000102170c1600cd414c0413c40de0b6b3a764000013bb9aca002c4a040c0d16000103170d130a160c83a0092d170e16011602160c160d160d160e2b1406414c50480001130664b21301641710170f16031604160c160d160d160e2b1406414c50480001130664b213016417121711160bd1a2a001160f1610160d160e2bbc1713160bd1a2a00116111612160d160e2bbc1714a002160b16001613160d1614160d160516061607a00316091608a007a008160e1310640c04160e160e160d160e2b160d160e2b0c0c0404130a6417161715160bd1a2a00016151616af17171617770d0c161301051617770d0c16140105160ba004a005a705160ba0051617160016131614a00a75a00a0d2aa10a",
+  "codeHash": "05a3b95f9f2edb4ecf75033b8aac7459aed2b7be167e0b08338b9bf5ccd7dc15",
+  "fieldsSig": {
+    "names": [
+      "destinyVaultTemplateId",
+      "tokenTemplateId",
+      "proxyFeeContract",
+      "oracle",
+      "selfOwner",
+      "fee",
+      "active",
+      "minDevFeeNum",
+      "splitFactorNum",
+      "minValueDivisor",
+      "eventTracker"
+    ],
+    "types": [
+      "ByteVec",
+      "ByteVec",
+      "ByteVec",
+      "IDIAOracle",
+      "Address",
+      "U256",
+      "Bool",
+      "U256",
+      "U256",
+      "U256",
+      "U256"
+    ],
+    "isMutable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "eventsSig": [
+    {
+      "name": "Creation",
+      "fieldNames": [
+        "creator",
+        "fee",
+        "contractId",
+        "baseTokenId",
+        "bullTokenId",
+        "bearTokenId",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "U256",
+        "ByteVec",
+        "ByteVec",
+        "ByteVec",
+        "ByteVec",
+        "U256"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "getFeeDenom",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "assertOwner",
+      "paramNames": [
+        "caller"
+      ],
+      "paramTypes": [
+        "Address"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "setOwner",
+      "paramNames": [
+        "newOwner"
+      ],
+      "paramTypes": [
+        "Address"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "setDestinyVaultTemplateId",
+      "paramNames": [
+        "newTemplateId"
+      ],
+      "paramTypes": [
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getDestinyVaultTemplateId",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "setTokenTemplateId",
+      "paramNames": [
+        "newTemplateId"
+      ],
+      "paramTypes": [
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getTokenTemplateId",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "setProxyFeeContract",
+      "paramNames": [
+        "newProxyFeeContract"
+      ],
+      "paramTypes": [
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getProxyFeeContract",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "setOracle",
+      "paramNames": [
+        "newOracle"
+      ],
+      "paramTypes": [
+        "IDIAOracle"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getOracle",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "IDIAOracle"
+      ]
+    },
+    {
+      "name": "setFee",
+      "paramNames": [
+        "newFee"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getFee",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getMinDevFeeNum",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "setMinDevFeeNum",
+      "paramNames": [
+        "newNum"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getSplitFactorNum",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "setSplitFactorNum",
+      "paramNames": [
+        "newNum"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "setActive",
+      "paramNames": [
+        "isActive"
+      ],
+      "paramTypes": [
+        "Bool"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getActive",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Bool"
+      ]
+    },
+    {
+      "name": "setMinValueDivisor",
+      "paramNames": [
+        "newMinValueDivisor"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getMinValueDivisor",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getEventTracker",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "createContract",
+      "paramNames": [
+        "baseTokenId",
+        "bullTokenSymbol",
+        "bullTokenName",
+        "bearTokenSymbol",
+        "bearTokenName",
+        "thresholdPrice",
+        "startTime",
+        "deadline",
+        "creatorFeeNum",
+        "feed"
+      ],
+      "paramTypes": [
+        "ByteVec",
+        "ByteVec",
+        "ByteVec",
+        "ByteVec",
+        "ByteVec",
+        "U256",
+        "U256",
+        "U256",
+        "U256",
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "returnTypes": []
+    }
+  ],
+  "constants": [
+    {
+      "name": "FeeDenom",
+      "value": {
+        "type": "U256",
+        "value": "1000000"
+      }
+    }
+  ],
+  "enums": [
+    {
+      "name": "ErrorCodes",
+      "fields": [
+        {
+          "name": "NotActive",
+          "value": {
+            "type": "U256",
+            "value": "0"
+          }
+        },
+        {
+          "name": "BadTime",
+          "value": {
+            "type": "U256",
+            "value": "1"
+          }
+        },
+        {
+          "name": "BadCreatorFee",
+          "value": {
+            "type": "U256",
+            "value": "2"
+          }
+        },
+        {
+          "name": "BadDevFee",
+          "value": {
+            "type": "U256",
+            "value": "3"
+          }
+        },
+        {
+          "name": "BadSplitFee",
+          "value": {
+            "type": "U256",
+            "value": "4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "OwnedError",
+      "fields": [
+        {
+          "name": "Forbidden",
+          "value": {
+            "type": "U256",
+            "value": "90"
+          }
+        }
+      ]
+    }
+  ]
+}

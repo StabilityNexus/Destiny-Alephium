@@ -1,0 +1,21 @@
+Contract DummyOracle(mut value: U256) implements IDIAOracle {
+
+  event Pair(pair: ByteVec)
+
+  @using(checkExternalCaller = false)
+  pub fn getValue(pair: ByteVec) -> (DIAOracleValue) {
+
+    emit Pair(pair)
+
+    return DIAOracleValue {
+      value: value,
+      timestamp: blockTimeStamp!()
+    }
+  }
+
+  @using(updateFields = true, checkExternalCaller = false)
+  pub fn setValue(newValue: U256) -> () {
+    value = newValue
+  }
+
+}

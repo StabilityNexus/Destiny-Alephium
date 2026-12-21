@@ -1,0 +1,36 @@
+Contract ProxyFee(
+    mut owner1: Address,
+    mut owner2: Address,
+    mut feeContract: ByteVec,
+    mut proposedFeeContract: ByteVec,
+    mut proposer: Address,
+) extends DualOwned(owner1, owner2) implements IFee {
+
+    @using(preapprovedAssets = true, assetsInContract = true, checkExternalCaller = false)
+    pub fn depositFee(tokenId: ByteVec, amount: U256) -> () {
+        transferTokenToSelf!(callerAddress!(), tokenId, amount)
+    }
+
+    @using(assetsInContract = true, checkExternalCaller = false)
+    pub fn withdrawFee(tokenId: ByteVec, amount: U256) -> () {
+        assertOneOfOwners(callerAddress!())
+        IFee(feeContract).depositFee{selfAddress!() -> tokenId: amount}(tokenId, amount)
+    }
+
+    pub fn getFeeContract() -> ByteVec {
+        return feeContract
+    }
+
+    @using(updateFields = true, checkExternalCaller = false)
+    pub fn proposeFeeContract(newFeeContract: ByteVec) -> () {
+        assertOneOfOwners(callerAddress!())
+        if (callerAddress!() == proposer) { // last proposer is proposing a new fee contract
+            proposedFeeContract = newFeeContract
+        } else if (proposedFeeContract == newFeeContract) { // owner other than last proposer is proposing the same newFeeContract
+            feeContract = newFeeContract // proposal is accepted, because both owners agree
+        } else { // owner other than last proposer is proposing a different newFeeContract 
+            proposedFeeContract = newFeeContract
+            proposer = callerAddress!()
+        }
+    }
+}

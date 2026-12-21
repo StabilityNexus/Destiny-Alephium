@@ -1,0 +1,31 @@
+{
+  "version": "v3.6.4",
+  "name": "WithdrawProxyFee",
+  "bytecodeTemplate": "01010300000006{1}{2}0e0c{0}0108",
+  "fieldsSig": {
+    "names": [
+      "proxyFeeContract",
+      "tokenId",
+      "amount"
+    ],
+    "types": [
+      "ProxyFee",
+      "ByteVec",
+      "U256"
+    ],
+    "isMutable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "functions": [
+    {
+      "name": "main",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    }
+  ]
+}

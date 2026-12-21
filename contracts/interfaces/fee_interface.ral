@@ -1,0 +1,6 @@
+Interface IFee {
+
+    @using(preapprovedAssets = true, assetsInContract = true, checkExternalCaller = false)
+    pub fn depositFee(tokenId: ByteVec, amount: U256) -> ()
+    
+}

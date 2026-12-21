@@ -1,0 +1,8 @@
+struct DIAOracleValue {
+    mut value: U256,
+    mut timestamp: U256
+}
+
+Interface IDIAOracle {
+  pub fn getValue(key: ByteVec) -> DIAOracleValue
+}

@@ -1,0 +1,34 @@
+{
+  "version": "v3.6.4",
+  "name": "MintBear",
+  "bytecodeTemplate": "01010300020018{3}0c334c061500aa71682721d608c34f4fc24729f5df5b40cd09a1a4a145b4f166afd4911f55921700b41600{3}a70c0d{0}01021701b41601{2}a3{1}0d0c{0}0121",
+  "fieldsSig": {
+    "names": [
+      "vault",
+      "amountBearTokensToMint",
+      "baseTokenApprovalAmount",
+      "interfaceFee"
+    ],
+    "types": [
+      "DestinyVault",
+      "U256",
+      "U256",
+      "U256"
+    ],
+    "isMutable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "functions": [
+    {
+      "name": "main",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    }
+  ]
+}

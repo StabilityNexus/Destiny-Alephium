@@ -1,0 +1,58 @@
+{
+  "version": "v3.6.4",
+  "name": "CreateContract",
+  "bytecodeTemplate": "0101030003004028{11}0c334c061500aa71682721d608c34f4fc24729f5df5b40cd09a1a4a145b4f166afd4911f55921700b41600{11}a70c0d{0}010c1701d1d12ad12a1702b4160216012aa2{1}{2}{3}{4}{5}{6}{7}{8}{9}{10}130a0c{0}0116",
+  "fieldsSig": {
+    "names": [
+      "factory",
+      "baseTokenId",
+      "bullTokenSymbol",
+      "bullTokenName",
+      "bearTokenSymbol",
+      "bearTokenName",
+      "thresholdPrice",
+      "startTime",
+      "deadline",
+      "creatorFeeNum",
+      "feed",
+      "interfaceFee"
+    ],
+    "types": [
+      "DestinyFactory",
+      "ByteVec",
+      "ByteVec",
+      "ByteVec",
+      "ByteVec",
+      "ByteVec",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "ByteVec",
+      "U256"
+    ],
+    "isMutable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "functions": [
+    {
+      "name": "main",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    }
+  ]
+}

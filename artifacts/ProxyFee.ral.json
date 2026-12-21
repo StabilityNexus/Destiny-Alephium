@@ -1,0 +1,205 @@
+{
+  "version": "v3.6.4",
+  "name": "ProxyFee",
+  "bytecode": "050c11402d40494060407740a840b640c440e540f341054116010102020005d39f6ce26ab416001601ac00000101000eb4b24513405a7b1600a000451600a001451b13405a7b00000101000f16000001a0030c33a0030e2e0c2f1a13405c7b0ca103010001010008d3bfc0e060b4a0004513405a7b1600a100010001010008d3fb011a01b4a0014513405a7b1600a101010000010019d38976491ea0030f3113405c7bb4170016000001a0030c2fa0041600461b13405b7ba0030d2aa103b4a104010000000103d319692d8da00302010000000103d34a185181a0040201020202000dd35c7ece9cb40001b216001601a3160016010e0ca002d49f6ce26a010000000103d36dd57632a00202010001010005d398494dbeb400021600a102010001010005d3caa32a2cb400021600ba",
+  "codeHash": "c2a6e4fd380334b4aa3ca4374cd814de99d8bfdd2af85ed3a9408053f7b157b5",
+  "fieldsSig": {
+    "names": [
+      "owner1",
+      "owner2",
+      "feeContract",
+      "permissionCounter",
+      "lastUpdater"
+    ],
+    "types": [
+      "Address",
+      "Address",
+      "ByteVec",
+      "U256",
+      "Address"
+    ],
+    "isMutable": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "eventsSig": [],
+  "functions": [
+    {
+      "name": "depositFee",
+      "paramNames": [
+        "tokenId",
+        "amount"
+      ],
+      "paramTypes": [
+        "ByteVec",
+        "U256"
+      ],
+      "paramIsMutable": [
+        false,
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "assertOneOfOwners",
+      "paramNames": [
+        "caller"
+      ],
+      "paramTypes": [
+        "Address"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "assertBothOwners",
+      "paramNames": [
+        "caller"
+      ],
+      "paramTypes": [
+        "Address"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "setOwner1",
+      "paramNames": [
+        "newOwner"
+      ],
+      "paramTypes": [
+        "Address"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "setOwner2",
+      "paramNames": [
+        "newOwner"
+      ],
+      "paramTypes": [
+        "Address"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "updatePermissionCounter",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    },
+    {
+      "name": "getPermissionCounter",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getLastUpdater",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Address"
+      ]
+    },
+    {
+      "name": "withdrawFee",
+      "paramNames": [
+        "tokenId",
+        "amount"
+      ],
+      "paramTypes": [
+        "ByteVec",
+        "U256"
+      ],
+      "paramIsMutable": [
+        false,
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getFeeContract",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "setFeeContract",
+      "paramNames": [
+        "newFeeContract"
+      ],
+      "paramTypes": [
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "upgrade",
+      "paramNames": [
+        "newBytecode"
+      ],
+      "paramTypes": [
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    }
+  ],
+  "constants": [],
+  "enums": [
+    {
+      "name": "OwnedError",
+      "fields": [
+        {
+          "name": "Forbidden",
+          "value": {
+            "type": "U256",
+            "value": "90"
+          }
+        },
+        {
+          "name": "InvalidUpdater",
+          "value": {
+            "type": "U256",
+            "value": "91"
+          }
+        },
+        {
+          "name": "InvalidPermissionCounter",
+          "value": {
+            "type": "U256",
+            "value": "92"
+          }
+        }
+      ]
+    }
+  ]
+}

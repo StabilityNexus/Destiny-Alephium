@@ -1,0 +1,31 @@
+{
+  "version": "v3.6.4",
+  "name": "Redeem",
+  "bytecodeTemplate": "010103000400402e{2}0c334c061500aa71682721d608c34f4fc24729f5df5b40cd09a1a4a145b4f166afd4911f55921700b41600{2}a70c0d{0}011a170116014c0f0c0d{0}01031702b41602{1}a3{1}0d0c{0}01254a0e0c0d{0}01041703b41603{1}a3{1}0d0c{0}0125",
+  "fieldsSig": {
+    "names": [
+      "vault",
+      "amountCoinsToBurn",
+      "interfaceFee"
+    ],
+    "types": [
+      "DestinyVault",
+      "U256",
+      "U256"
+    ],
+    "isMutable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "functions": [
+    {
+      "name": "main",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    }
+  ]
+}

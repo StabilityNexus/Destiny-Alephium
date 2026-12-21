@@ -1,0 +1,38 @@
+Abstract Contract DualOwned(mut owner1: Address, mut owner2: Address) {
+    // Error codes in the range of 90 - 99
+    enum OwnedError {
+      Forbidden = 90
+      InvalidUpdater = 91
+      InvalidPermissionCounter = 92
+    }
+  
+    // Assert that the caller is the owner of the contract.
+    //
+    // @throws {OwnedError.Forbidden} If the caller is not the owner.
+    //
+    // @param caller The caller of the contract.
+    // @returns unit
+    fn assertOneOfOwners(caller: Address) -> () {
+      checkCaller!(callerAddress!() == selfAddress!(), OwnedError.Forbidden)
+      assert!(caller == owner1 || caller == owner2, OwnedError.Forbidden)
+    }
+  
+    // Update the owner.
+    //
+    // @throws {ErrorCode.Forbidden} Caller must be the current owner.
+    //
+    // @param owner Address of the new owner.
+    // @returns unit
+    @using(updateFields = true)
+    pub fn setOwner1(newOwner: Address) -> () {
+      checkCaller!(callerAddress!() == owner1, OwnedError.Forbidden)
+      owner1 = newOwner
+    }
+
+    @using(updateFields = true)
+    pub fn setOwner2(newOwner: Address) -> () {
+      checkCaller!(callerAddress!() == owner2, OwnedError.Forbidden)
+      owner2 = newOwner
+    }
+
+  }

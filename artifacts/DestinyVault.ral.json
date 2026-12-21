@@ -1,0 +1,724 @@
+{
+  "version": "v3.6.4",
+  "name": "DestinyVault",
+  "bytecode": "1a40280e1c402a40384046405440624070407e408c409a40a840b640c440d240f94107411541234131413f414d415b416941774185419341a441bf41da4215422442dc4394446b454245dc46aa46d846ef010000000103d3b44e4af4ce0002010000000103d37a3fbc2ece0102010000000103d3a1fc574dce0202010000000103d35ad18d81ce0302010000000103d3d05e4b8cce0502010000000103d38b2d5e45ce0402010000000103d301913890ce0602010000000103d3e609aa24ce0702010000000103d385207441ce0802010000000103d34c6a1adace0902010000000103d365648cface0a02010000000103d338de2ab8ce0b02010000000103d3cfd14b94ce0c02010000000103d3bc9c38a7ce0d02010000000103d3d333001fce0e02010000010110d3d95477c3ce0cce0e2c13800f42402d1700ce0d1600334c03ce0d024a02160002010000000103d3e8ec88f0a00102010000000103d3170bdc66a00202010000000103d339a38511a00302010000000103d313780f2fce0f02010000000103d32c94dd72a00002010000000103d320a87b39a00402010000000103d35957fd24a00502010000000103d3f9eca11ba00602010000000103d380f8728ca00702010000000103d38cad3dfda00802010000000103d325460074a00902010000000103d33a6fe20713800f42400201000001010cd37e34ae95ce04a0042b170016000d340c7b16000201000001010cd3c113d240ce06a0052b170016000d340c7b16000201000102011bd3ad4d69401600ce09344c0313800f4240024a131600ce08324c030c024a0c1600ce082b13800f42402cce09ce082b2d1701160102010000020104d3f7f26cab56001e020101010b00405dd3f6a80c945617011601ce093113077ba00113097b1601ce0834130b7bb41702a0021703001c1704160016032c160400271705001f1706160513800f42402c13800f424016062b00271707a00216072a17081608a102a00416002ba104160716052b000f2c13800f424000271709a00616092aa106160716052bce0c2c13800f42400027170aa007160a2aa1071602ce021607ac1602ce031600ab051602ce031600ce021607a006a00075a0000d2aa1000101010b00405dd3166dde5f5617011601ce093113077ba00113097b1601ce0834130b7bb41702a0031703001d1704160016032c160400271705001f1706160513800f42402c13800f424016062b00271707a00316072a17081608a103a00516002ba105160716052b000f2c13800f424000271709a00616092aa106160716052bce0c2c13800f42400027170aa007160a2aa1071602ce021607ac1602ce051600ab061602ce051600ce021607a006a00075a0000d2aa1000101010b004073d3e15ae9b35617011601ce093113077ba00113097b1601ce0834130b7bb41702a0021703001c1704160016032c16042d1705001f17061605160513800f424016062b2c13800f42402d2b17071607160531107b160516072b1708160516072a17091609a002310e7ba00216092b170a160ace0f340d7b160aa102a00316072aa103a00416002aa104a0061607000f2c13800f424000272aa106a0071607ce0c2c13800f424000272aa1071602ce031600ac1602ce021608ab071602ce031600ce0216091607a006a00076a0000d2aa1000101010b004073d30120bb7e5617011601ce093113077ba00113097b1601ce0834130b7bb41702a0031703001d1704160016032c16042d1705001f17061605160513800f424016062b2c13800f42402d2b17071607160531107b160516072b1708160516072a17091609a003310e7ba00316092b170a160ace0f340d7b160aa103a00216072aa102a00516002aa105a0061607000f2c13800f424000272aa106a0071607ce0c2c13800f424000272aa1071602ce051600ac1602ce021608ab081602ce051600ce0216091607a006a00076a0000d2aa10001010004004052d37f658fe2561700a00819117b1600ce093413087bce0b0d0ece0ad4a0e6c23117031702160217011601ce07334c0b03a109a002a0032aa0062ba1020ca1034a0a04a109a003a0022aa0062ba1030ca10203a108b2ce02a006a3ce02a0060e0cce00d49f6ce26aa0070c334c08ce01ce02a007abb4ce0113c3038d7ea4c68000a709b4a0091600ce092ba00061a0000d2aa1000101010a004073d30b4f8436a00813067bb41701a0094c4036a0021702001c1703160016022c16032d17041604a002320d7ba00216042b17051605ce0fce0f2a340d7b1605a102a00416002aa1041601ce031600ac1601ce021604ab0a1601ce031600ce021604a009a00075a0000d2aa1004a4035a0031706001d1707160016062c16072d17081608a003320d7ba00316082b17091609ce0fce0f2a340d7b1609a103a00516002aa1051601ce051600ac1601ce021608ab0a1601ce051600ce021608a009a00075a0000d2aa100010200000018d39a8a1bc4a00119130a7b0c0cce0301060c0cce05010603a1011206b4a001a00060a0000d2aa10000000202010d16010d340f7b160016010d2b2a16012d02",
+  "codeHash": "51cdc3a473b06c8b0ca047086cbbaad8c27c535f369fbf6d9c3b6764d04f75c4",
+  "fieldsSig": {
+    "names": [
+      "proxyFeeContract",
+      "creatorAddress",
+      "baseTokenId",
+      "bullTokenId",
+      "bullTokenTotalSupply",
+      "bearTokenId",
+      "bearTokenTotalSupply",
+      "thresholdPrice",
+      "startTime",
+      "deadline",
+      "oracle",
+      "feed",
+      "creatorFeeNum",
+      "minDevFeeNum",
+      "splitFactorNum",
+      "minRequiredBalance",
+      "eventTracker",
+      "isInitialized",
+      "bullReserveIn",
+      "bearReserveIn",
+      "bullBalance",
+      "bearBalance",
+      "accumulatedDevFee",
+      "accumulatedCreatorFee",
+      "snapshotTaken",
+      "aboveThreshold"
+    ],
+    "types": [
+      "ByteVec",
+      "Address",
+      "ByteVec",
+      "ByteVec",
+      "U256",
+      "ByteVec",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "IDIAOracle",
+      "ByteVec",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "Bool",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "U256",
+      "Bool",
+      "Bool"
+    ],
+    "isMutable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "eventsSig": [
+    {
+      "name": "BullMint",
+      "fieldNames": [
+        "caller",
+        "tokenId",
+        "amountBullTokensToMint",
+        "baseTokenId",
+        "expectedAmountDeposited",
+        "accumulatedDevFee",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "ByteVec",
+        "U256",
+        "ByteVec",
+        "U256",
+        "U256",
+        "U256"
+      ]
+    },
+    {
+      "name": "BearMint",
+      "fieldNames": [
+        "caller",
+        "tokenId",
+        "amountBearTokensToMint",
+        "baseTokenId",
+        "expectedAmountDeposited",
+        "accumulatedDevFee",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "ByteVec",
+        "U256",
+        "ByteVec",
+        "U256",
+        "U256",
+        "U256"
+      ]
+    },
+    {
+      "name": "BullBurn",
+      "fieldNames": [
+        "caller",
+        "tokenId",
+        "amountBullTokensToBurn",
+        "baseTokenId",
+        "withdrawalSum",
+        "feeAmount",
+        "accumulatedDevFee",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "ByteVec",
+        "U256",
+        "ByteVec",
+        "U256",
+        "U256",
+        "U256",
+        "U256"
+      ]
+    },
+    {
+      "name": "BearBurn",
+      "fieldNames": [
+        "caller",
+        "tokenId",
+        "amountBearTokensToBurn",
+        "baseTokenId",
+        "withdrawalSum",
+        "feeAmount",
+        "accumulatedDevFee",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "ByteVec",
+        "U256",
+        "ByteVec",
+        "U256",
+        "U256",
+        "U256",
+        "U256"
+      ]
+    },
+    {
+      "name": "Snapshot",
+      "fieldNames": [
+        "caller",
+        "aboveThreshold",
+        "timestampDelta",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "Bool",
+        "U256",
+        "U256"
+      ]
+    },
+    {
+      "name": "Redeem",
+      "fieldNames": [
+        "caller",
+        "tokenId",
+        "amountCoinsToBurn",
+        "baseTokenId",
+        "baseAmount",
+        "aboveThreshold",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "ByteVec",
+        "U256",
+        "ByteVec",
+        "U256",
+        "Bool",
+        "U256"
+      ]
+    },
+    {
+      "name": "Initialize",
+      "fieldNames": [
+        "caller",
+        "isInitialized",
+        "eventTracker"
+      ],
+      "fieldTypes": [
+        "Address",
+        "Bool",
+        "U256"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "getProxyFeeContract",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "getCreatorAddress",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Address"
+      ]
+    },
+    {
+      "name": "getbaseTokenId",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "getbullTokenId",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "getbearTokenId",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "getBullTokenTotalSupply",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getBearTokenTotalSupply",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getThresholdPrice",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getStartTime",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getDeadline",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getOracle",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "IDIAOracle"
+      ]
+    },
+    {
+      "name": "getFeed",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "ByteVec"
+      ]
+    },
+    {
+      "name": "getCreatorFeeNum",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getMinDevFeeNum",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getSplitFactorNum",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getDevFeeNum",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getIsInitialized",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Bool"
+      ]
+    },
+    {
+      "name": "getBullReserveIn",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getBearReserveIn",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getMinRequiredBalance",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getEventTracker",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getBullBalance",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getBearBalance",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getAccumulatedDevFee",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getAccumulatedCreatorFee",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "isSnapshotTaken",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Bool"
+      ]
+    },
+    {
+      "name": "isAboveThreshold",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Bool"
+      ]
+    },
+    {
+      "name": "getFeeDenom",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getBullCirculatingSupply",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getBearCirculatingSupply",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getMappedFeeFromTime",
+      "paramNames": [
+        "time"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "getMappedFee",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "U256"
+      ]
+    },
+    {
+      "name": "mintBullCoin",
+      "paramNames": [
+        "amountBullTokensToMint"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "mintBearCoin",
+      "paramNames": [
+        "amountBearTokensToMint"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "burnBullCoin",
+      "paramNames": [
+        "amountBullTokensToBurn"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "burnBearCoin",
+      "paramNames": [
+        "amountBearTokensToBurn"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "snapshot",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    },
+    {
+      "name": "redeem",
+      "paramNames": [
+        "amountCoinsToBurn"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "initialize",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": []
+    },
+    {
+      "name": "divUp",
+      "paramNames": [
+        "dividend",
+        "divisor"
+      ],
+      "paramTypes": [
+        "U256",
+        "U256"
+      ],
+      "paramIsMutable": [
+        false,
+        false
+      ],
+      "returnTypes": [
+        "U256"
+      ]
+    }
+  ],
+  "constants": [
+    {
+      "name": "FeeDenom",
+      "value": {
+        "type": "U256",
+        "value": "1000000"
+      }
+    }
+  ],
+  "enums": [
+    {
+      "name": "ErrorCodes",
+      "fields": [
+        {
+          "name": "ZeroCirculation",
+          "value": {
+            "type": "U256",
+            "value": "0"
+          }
+        },
+        {
+          "name": "ZeroReserve",
+          "value": {
+            "type": "U256",
+            "value": "1"
+          }
+        },
+        {
+          "name": "UnderflowError",
+          "value": {
+            "type": "U256",
+            "value": "2"
+          }
+        },
+        {
+          "name": "DivideByZero",
+          "value": {
+            "type": "U256",
+            "value": "3"
+          }
+        },
+        {
+          "name": "IllogicalBurn",
+          "value": {
+            "type": "U256",
+            "value": "4"
+          }
+        },
+        {
+          "name": "SnapshotTaken",
+          "value": {
+            "type": "U256",
+            "value": "5"
+          }
+        },
+        {
+          "name": "SnapshotNotTaken",
+          "value": {
+            "type": "U256",
+            "value": "6"
+          }
+        },
+        {
+          "name": "DeadlinePassed",
+          "value": {
+            "type": "U256",
+            "value": "7"
+          }
+        },
+        {
+          "name": "DeadlineNotMet",
+          "value": {
+            "type": "U256",
+            "value": "8"
+          }
+        },
+        {
+          "name": "NotInitialized",
+          "value": {
+            "type": "U256",
+            "value": "9"
+          }
+        },
+        {
+          "name": "AlreadyInitialized",
+          "value": {
+            "type": "U256",
+            "value": "10"
+          }
+        },
+        {
+          "name": "GameNotStarted",
+          "value": {
+            "type": "U256",
+            "value": "11"
+          }
+        }
+      ]
+    }
+  ]
+}

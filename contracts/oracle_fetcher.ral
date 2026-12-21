@@ -1,0 +1,10 @@
+Contract OracleFetcher(
+  oracle: IDIAOracle
+) {
+
+  @using(checkExternalCaller = false)
+  pub fn getPrice(pair: ByteVec) -> (DIAOracleValue) {
+    return oracle.getValue(pair)
+  }
+
+}

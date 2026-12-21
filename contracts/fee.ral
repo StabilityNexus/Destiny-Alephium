@@ -1,0 +1,32 @@
+Contract Fee(
+    brunoAddress: Address,
+    phoenixAddress: Address
+) implements IFee {
+
+    @using(preapprovedAssets = true, assetsInContract = true, checkExternalCaller = false)
+    pub fn depositFee(tokenId: ByteVec, amount: U256) -> () {
+        transferTokenToSelf!(callerAddress!(), tokenId, amount)
+    }
+
+    @using(preapprovedAssets = true, assetsInContract = true, checkExternalCaller = false)
+    pub fn withdrawFee(tokenId: ByteVec, amount: U256) -> () {
+        let brunoAmount = amount / 2
+        let phoenixAmount = amount - brunoAmount
+        if (brunoAmount > 0) {
+            transferTokenFromSelf!(brunoAddress, tokenId, brunoAmount)
+            transferToken!(callerAddress!(), brunoAddress, ALPH, dustAmount!())
+        }
+        if (phoenixAmount > 0) {
+            transferTokenFromSelf!(phoenixAddress, tokenId, phoenixAmount)
+            transferToken!(callerAddress!(), phoenixAddress, ALPH, dustAmount!())
+        }
+    }
+
+    pub fn getBrunoAddress() -> Address {
+        return brunoAddress
+    }
+
+    pub fn getPhoenixAddress() -> Address {
+        return phoenixAddress
+    }
+}

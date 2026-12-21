@@ -1,0 +1,346 @@
+Contract DestinyVault(
+    proxyFeeContract: ByteVec,
+    creatorAddress: Address,
+    baseTokenId: ByteVec,
+    bullTokenId: ByteVec,
+    bullTokenTotalSupply: U256,
+    bearTokenId: ByteVec,
+    bearTokenTotalSupply: U256,
+    thresholdPrice: U256,
+    startTime: U256, // timestamp in milliseconds
+    deadline: U256, // timestamp in milliseconds
+    oracle: IDIAOracle,
+    feed: ByteVec,
+    creatorFeeNum: U256, // out of 1_000_000, minimum 0
+    minDevFeeNum: U256, // out of 1_000_000, minimum 0
+    splitFactorNum: U256, // out of 1_000_000, minimum 0
+    minRequiredBalance: U256, // should be one unit of token so for ALPH, 10 ** 18
+    mut eventTracker: U256,
+    mut isInitialized: Bool,
+    mut bullReserveIn: U256, // amount of base coins inside vault which count towards bull
+    mut bearReserveIn: U256, // amount of base coins inside vault which count towards bear
+    mut bullBalance: U256, // amount of bull coins inside vault
+    mut bearBalance: U256, // amount of bear coins inside vault
+    mut accumulatedDevFee: U256, // initialized to 0, tracks amount of base coins for devs
+    mut accumulatedCreatorFee: U256, // initialized to 0, tracks amount of base coins for creator
+    mut snapshotTaken: Bool, // initialized to false
+    mut aboveThreshold: Bool // initialized to false
+) extends DestinyGetters(proxyFeeContract, creatorAddress, baseTokenId, bullTokenId, bullTokenTotalSupply, bearTokenId, bearTokenTotalSupply, thresholdPrice, startTime, deadline, oracle, feed, creatorFeeNum, minDevFeeNum, splitFactorNum, minRequiredBalance, eventTracker, isInitialized, bullReserveIn, bearReserveIn, bullBalance, bearBalance, accumulatedDevFee, accumulatedCreatorFee, snapshotTaken, aboveThreshold), DestinyConstants() {
+
+    pub fn getBullCirculatingSupply() -> U256 {
+        let circulatingSupply = bullTokenTotalSupply - bullBalance
+        assert!(circulatingSupply >= 1, ErrorCodes.ZeroCirculation) // prevent division by zero
+        return circulatingSupply
+    }
+
+    pub fn getBearCirculatingSupply() -> U256 {
+        let circulatingSupply = bearTokenTotalSupply - bearBalance
+        assert!(circulatingSupply >= 1, ErrorCodes.ZeroCirculation) // prevent division by zero
+        return circulatingSupply
+    }
+
+    // used by frontend to estimate fee at a given time
+    pub fn getMappedFeeFromTime(time: U256) -> U256 {
+        if(time >= deadline) {
+            return FeeDenom
+        } else if(time <= startTime) {
+            return 0
+        } else {
+            let fee = (time - startTime) * FeeDenom / (deadline - startTime)
+            return fee
+        }
+    }
+
+    pub fn getMappedFee() -> U256 { 
+        return getMappedFeeFromTime(blockTimeStamp!())
+    }
+
+    @using(preapprovedAssets = true, assetsInContract = true, updateFields = true, checkExternalCaller = false)
+    pub fn mintBullCoin(amountBullTokensToMint: U256) -> () { 
+
+        let now = blockTimeStamp!()
+
+        assert!(now < deadline, ErrorCodes.DeadlinePassed)
+        assert!(isInitialized, ErrorCodes.NotInitialized)
+        assert!(now >= startTime, ErrorCodes.GameNotStarted)
+
+
+        let caller = callerAddress!()
+    
+        let priceNumerator = bullReserveIn
+        let priceDenominator = getBullCirculatingSupply()
+    
+        let baseAmount = divUp((amountBullTokensToMint * priceNumerator), priceDenominator)
+        let mappedFee = getMappedFee()
+
+        // impossible for mappedFee to be FeeDenom, which would result in divisison denom being 0
+        let expectedAmountDeposited = divUp(baseAmount * FeeDenom, FeeDenom - mappedFee)
+    
+        let reserveOut = bullReserveIn + expectedAmountDeposited
+    
+        bullReserveIn = reserveOut
+        bullBalance = bullBalance - amountBullTokensToMint
+
+        // Calculate the development fee based on margin fee
+        let devFee = divUp((expectedAmountDeposited - baseAmount) * getDevFeeNum(), FeeDenom)
+        accumulatedDevFee = accumulatedDevFee + devFee
+
+        let creatorFee = divUp((expectedAmountDeposited - baseAmount) * creatorFeeNum, FeeDenom)
+        accumulatedCreatorFee = accumulatedCreatorFee + creatorFee
+    
+        transferTokenToSelf!(caller, baseTokenId, expectedAmountDeposited)
+        transferTokenFromSelf!(caller, bullTokenId, amountBullTokensToMint)
+    
+        emit BullMint(caller, bullTokenId, amountBullTokensToMint, baseTokenId, expectedAmountDeposited, accumulatedDevFee, eventTracker)
+        eventTracker = eventTracker + 1
+    }
+
+    @using(preapprovedAssets = true, assetsInContract = true, updateFields = true, checkExternalCaller = false)
+    pub fn mintBearCoin(amountBearTokensToMint: U256) -> () { 
+    
+        let now = blockTimeStamp!()
+
+        assert!(now < deadline, ErrorCodes.DeadlinePassed)
+        assert!(isInitialized, ErrorCodes.NotInitialized)
+        assert!(now >= startTime, ErrorCodes.GameNotStarted)
+
+        let caller = callerAddress!()
+    
+        let priceNumerator = bearReserveIn
+        let priceDenominator = getBearCirculatingSupply()
+    
+        let baseAmount = divUp((amountBearTokensToMint * priceNumerator), priceDenominator)
+        let mappedFee = getMappedFee()
+
+        // impossible for mappedFee to be FeeDenom, which would result in divisison denom being 0
+        let expectedAmountDeposited = divUp(baseAmount * FeeDenom, FeeDenom - mappedFee)
+
+        let reserveOut = bearReserveIn + expectedAmountDeposited
+    
+        bearReserveIn = reserveOut
+        bearBalance = bearBalance - amountBearTokensToMint
+
+        // Calculate the development fee based on margin fee
+        let devFee = divUp((expectedAmountDeposited - baseAmount) * getDevFeeNum(), FeeDenom)
+        accumulatedDevFee = accumulatedDevFee + devFee
+
+        let creatorFee = divUp((expectedAmountDeposited - baseAmount) * creatorFeeNum, FeeDenom)
+        accumulatedCreatorFee = accumulatedCreatorFee + creatorFee
+
+        transferTokenToSelf!(caller, baseTokenId, expectedAmountDeposited)
+        transferTokenFromSelf!(caller, bearTokenId, amountBearTokensToMint)
+    
+        emit BearMint(caller, bearTokenId, amountBearTokensToMint, baseTokenId, expectedAmountDeposited, accumulatedDevFee, eventTracker)
+        eventTracker = eventTracker + 1
+    }
+
+
+    @using(preapprovedAssets = true, assetsInContract = true, updateFields = true, checkExternalCaller = false)
+    pub fn burnBullCoin(amountBullTokensToBurn: U256) -> () {
+
+        let now = blockTimeStamp!()
+
+        assert!(now < deadline, ErrorCodes.DeadlinePassed)
+        assert!(isInitialized, ErrorCodes.NotInitialized)
+        assert!(now >= startTime, ErrorCodes.GameNotStarted)
+
+        let caller = callerAddress!()
+
+        let priceNumerator = bullReserveIn
+        let priceDenominator = getBullCirculatingSupply()
+
+        let baseAmount = (amountBullTokensToBurn * priceNumerator) / priceDenominator
+        let mappedFee = getMappedFee()
+
+
+        let feeAmount = baseAmount - (baseAmount * (FeeDenom - mappedFee) / FeeDenom)
+
+        // this prevents the expectedUserAmount from being 0 or less
+        assert!(feeAmount < baseAmount, ErrorCodes.IllogicalBurn)
+
+        let expectedUserAmount = baseAmount - feeAmount
+
+        // this prevents the reserveOut from being 0 or less
+        let withdrawalSum = baseAmount + feeAmount
+        assert!(withdrawalSum < bullReserveIn, ErrorCodes.UnderflowError)
+
+        let reserveOut = bullReserveIn - withdrawalSum
+
+        assert!(reserveOut >= minRequiredBalance, ErrorCodes.ZeroReserve)
+
+        bullReserveIn = reserveOut // mutate
+        bearReserveIn = bearReserveIn + feeAmount // mutate, fees (base coins) are added to bear reserve
+        bullBalance = bullBalance + amountBullTokensToBurn
+
+        accumulatedDevFee = accumulatedDevFee + divUp(feeAmount * getDevFeeNum(), FeeDenom)
+
+        accumulatedCreatorFee = accumulatedCreatorFee + divUp(feeAmount * creatorFeeNum, FeeDenom)
+
+        transferTokenToSelf!(caller, bullTokenId, amountBullTokensToBurn) // transfer bullToken from caller to vault
+        transferTokenFromSelf!(caller, baseTokenId, expectedUserAmount) // transfer baseToken from vault to caller
+
+        emit BullBurn(caller, bullTokenId, amountBullTokensToBurn, baseTokenId, withdrawalSum, feeAmount, accumulatedDevFee, eventTracker)
+        eventTracker = eventTracker + 1
+    }
+
+    @using(preapprovedAssets = true, assetsInContract = true, updateFields = true, checkExternalCaller = false)
+    pub fn burnBearCoin(amountBearTokensToBurn: U256) -> () {
+
+        let now = blockTimeStamp!()
+
+        assert!(now < deadline, ErrorCodes.DeadlinePassed)
+        assert!(isInitialized, ErrorCodes.NotInitialized)
+        assert!(now >= startTime, ErrorCodes.GameNotStarted)
+
+        let caller = callerAddress!()
+
+        let priceNumerator = bearReserveIn
+        let priceDenominator = getBearCirculatingSupply()
+
+        let baseAmount = (amountBearTokensToBurn * priceNumerator) / priceDenominator
+        let mappedFee = getMappedFee()
+
+
+        let feeAmount = baseAmount - (baseAmount * (FeeDenom - mappedFee) / FeeDenom)
+
+        // this prevents the expectedUserAmount from being 0 or less
+        assert!(feeAmount < baseAmount, ErrorCodes.IllogicalBurn)
+
+        let expectedUserAmount = baseAmount - feeAmount
+
+        // this prevents the reserveOut from being 0 or less
+        let withdrawalSum = baseAmount + feeAmount
+        assert!(withdrawalSum < bearReserveIn, ErrorCodes.UnderflowError)
+
+        let reserveOut = bearReserveIn - withdrawalSum
+
+        assert!(reserveOut >= minRequiredBalance, ErrorCodes.ZeroReserve)
+
+        bearReserveIn = reserveOut // mutate
+        bullReserveIn = bullReserveIn + feeAmount // mutate, fees (base coins) are added to bear reserve
+        bearBalance = bearBalance + amountBearTokensToBurn
+
+        accumulatedDevFee = accumulatedDevFee + divUp(feeAmount * getDevFeeNum(), FeeDenom)
+
+        accumulatedCreatorFee = accumulatedCreatorFee + divUp(feeAmount * creatorFeeNum, FeeDenom)
+
+        transferTokenToSelf!(caller, bearTokenId, amountBearTokensToBurn) // transfer bearToken from caller to vault
+        transferTokenFromSelf!(caller, baseTokenId, expectedUserAmount) // transfer baseToken from vault to caller
+
+        emit BearBurn(caller, bearTokenId, amountBearTokensToBurn, baseTokenId, withdrawalSum, feeAmount, accumulatedDevFee, eventTracker)
+        eventTracker = eventTracker + 1
+    }
+
+    @using(preapprovedAssets = true, assetsInContract = true, updateFields = true, checkExternalCaller = false)
+    pub fn snapshot() -> () {
+        // Ensure the creator and dev fees are logical, bc if they are too much
+        // the fees cannot be paid and snapshot will never execute
+        // hence no one will be able to redeem!
+
+        let now = blockTimeStamp!()
+
+        assert!(!snapshotTaken, ErrorCodes.SnapshotTaken)
+        assert!(now >= deadline, ErrorCodes.DeadlineNotMet)
+
+        let price = oracle.getValue(feed).value
+
+        if(price > thresholdPrice) {
+            aboveThreshold = true
+
+            bullReserveIn = (bullReserveIn + bearReserveIn) - accumulatedDevFee
+            bearReserveIn = 0
+        } else {
+            aboveThreshold = false
+
+            bearReserveIn = (bearReserveIn + bullReserveIn) - accumulatedDevFee
+            bullReserveIn = 0
+        }
+
+        snapshotTaken = true
+        IFee(proxyFeeContract).depositFee{selfAddress!() -> baseTokenId: accumulatedDevFee}(baseTokenId, accumulatedDevFee) // transfer baseToken from vault to proxy fee contract
+
+        if (accumulatedCreatorFee > 0) {
+            transferTokenFromSelf!(creatorAddress, baseTokenId, accumulatedCreatorFee)
+            transferToken!(callerAddress!(), creatorAddress, ALPH, dustAmount!())
+        }
+
+        emit Snapshot(callerAddress!(), aboveThreshold, now - deadline, eventTracker)
+        eventTracker = eventTracker + 1
+    }
+
+    @using(preapprovedAssets = true, assetsInContract = true, updateFields = true, checkExternalCaller = false)
+    pub fn redeem(amountCoinsToBurn: U256) -> () {
+
+        assert!(snapshotTaken, ErrorCodes.SnapshotNotTaken)
+        let caller = callerAddress!()
+
+        if(aboveThreshold) {
+            // mutate reserves
+            // transfer tokens to caller
+            let priceNumerator = bullReserveIn
+            let priceDenominator = getBullCirculatingSupply()
+    
+            let baseAmount = (amountCoinsToBurn * priceNumerator) / priceDenominator
+            
+            // this prevents the reserveOut from being negative
+            assert!(baseAmount <= bullReserveIn, ErrorCodes.ZeroReserve)
+
+            let reserveOut = bullReserveIn - baseAmount
+
+            assert!(reserveOut >= minRequiredBalance + minRequiredBalance, ErrorCodes.ZeroReserve)
+
+            bullReserveIn = reserveOut // mutate
+            bullBalance = bullBalance + amountCoinsToBurn // mutate
+
+            transferTokenToSelf!(caller, bullTokenId, amountCoinsToBurn) // transfer bullToken from caller to vault
+            transferTokenFromSelf!(caller, baseTokenId, baseAmount) // transfer baseToken from vault to caller
+
+            emit Redeem(caller, bullTokenId, amountCoinsToBurn, baseTokenId, baseAmount, aboveThreshold, eventTracker)
+            eventTracker = eventTracker + 1
+
+        } else {
+            // mutate reserves
+            // transfer tokens to caller
+            let priceNumerator = bearReserveIn
+            let priceDenominator = getBearCirculatingSupply()
+    
+            let baseAmount = (amountCoinsToBurn * priceNumerator) / priceDenominator
+            
+            // this prevents the reserveOut from being negative
+            assert!(baseAmount <= bearReserveIn, ErrorCodes.ZeroReserve)
+
+            let reserveOut = bearReserveIn - baseAmount
+
+            assert!(reserveOut >= minRequiredBalance + minRequiredBalance, ErrorCodes.ZeroReserve)
+
+            bearReserveIn = reserveOut // mutate
+            bearBalance = bearBalance + amountCoinsToBurn // mutate
+
+            transferTokenToSelf!(caller, bearTokenId, amountCoinsToBurn) // transfer bearToken from caller to vault
+            transferTokenFromSelf!(caller, baseTokenId, baseAmount) // transfer baseToken from vault to caller
+
+            emit Redeem(caller, bearTokenId, amountCoinsToBurn, baseTokenId, baseAmount, aboveThreshold, eventTracker)
+            eventTracker = eventTracker + 1
+        }
+
+    }
+
+    @using(assetsInContract = enforced, updateFields = true, checkExternalCaller = false)
+    pub fn initialize() -> () {
+
+        assert!(!isInitialized, ErrorCodes.AlreadyInitialized)
+
+        Token(bullTokenId).withdraw()
+        Token(bearTokenId).withdraw()
+
+        isInitialized = true
+
+        emit Initialize(callerAddress!(), isInitialized, eventTracker)
+        eventTracker = eventTracker + 1
+    }
+
+    fn divUp(dividend: U256, divisor: U256) -> U256 {
+        assert!(divisor >= 1, ErrorCodes.DivideByZero)
+        return (dividend + (divisor - 1)) / divisor
+    }
+}

@@ -1,0 +1,33 @@
+Abstract Contract DestinyConstants(){
+    
+    event BullMint(caller: Address, tokenId: ByteVec, amountBullTokensToMint: U256, baseTokenId: ByteVec, expectedAmountDeposited: U256, accumulatedDevFee: U256, eventTracker: U256)
+    event BearMint(caller: Address, tokenId: ByteVec, amountBearTokensToMint: U256, baseTokenId: ByteVec, expectedAmountDeposited: U256, accumulatedDevFee: U256, eventTracker: U256)
+    event BullBurn(caller: Address, tokenId: ByteVec, amountBullTokensToBurn: U256, baseTokenId: ByteVec, withdrawalSum: U256, feeAmount: U256, accumulatedDevFee: U256, eventTracker: U256)
+    event BearBurn(caller: Address, tokenId: ByteVec, amountBearTokensToBurn: U256, baseTokenId: ByteVec, withdrawalSum: U256, feeAmount: U256, accumulatedDevFee: U256, eventTracker: U256)
+
+    event Snapshot(caller: Address, aboveThreshold: Bool, timestampDelta: U256, eventTracker: U256)
+    event Redeem(caller: Address, tokenId: ByteVec, amountCoinsToBurn: U256, baseTokenId: ByteVec, baseAmount: U256, aboveThreshold: Bool, eventTracker: U256)
+
+    event Initialize(caller: Address, isInitialized: Bool, eventTracker: U256)
+    
+    const FeeDenom = 1000000
+
+    enum ErrorCodes {
+        ZeroCirculation = 0
+        ZeroReserve = 1
+        UnderflowError = 2
+        DivideByZero = 3
+        IllogicalBurn = 4
+        SnapshotTaken = 5
+        SnapshotNotTaken = 6
+        DeadlinePassed = 7
+        DeadlineNotMet = 8
+        NotInitialized = 9
+        AlreadyInitialized = 10
+        GameNotStarted = 11
+    }
+
+    pub fn getFeeDenom() -> U256 {
+        return FeeDenom
+    }
+}

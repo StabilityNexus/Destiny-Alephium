@@ -1,0 +1,253 @@
+{
+  "fullNodeVersion": "v3.6.4",
+  "compilerOptionsUsed": {
+    "ignoreUnusedConstantsWarnings": false,
+    "ignoreUnusedVariablesWarnings": false,
+    "ignoreUnusedFieldsWarnings": false,
+    "ignoreUnusedPrivateFunctionsWarnings": false,
+    "ignoreUpdateFieldsCheckWarnings": false,
+    "ignoreCheckExternalCallerWarnings": false
+  },
+  "infos": {
+    "BurnBear": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "BurnBull": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeActive": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeFee": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeFeeContract": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeMinDevFeeNum": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeMinValueDivisor": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeOracle": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeOwner": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeProxyFee": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeProxyFeeOwner1": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeProxyFeeOwner2": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeSplitFactorNum": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeToken": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ChangeVault": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "CreateContract": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "DIAOracleValue": {
+      "sourceFile": "interfaces/idia_oracle_interface.ral",
+      "sourceCodeHash": "1eb80f9176df119e6d56f5c7856399c72d356e95494f794e029e6f7734612a48",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "DestinyConstants": {
+      "sourceFile": "traits/destiny_constants.ral",
+      "sourceCodeHash": "8647fc2f3d5e238b195ec15b930bcc41ebf9a5ec9c7f8afc31d5a5aa20f5b83c",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "DestinyFactory": {
+      "sourceFile": "destiny_factory.ral",
+      "sourceCodeHash": "f3f567c6c837e2e26ea1373e05637f79347b0162221413f66ae78b9c7a7beddb",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "05a3b95f9f2edb4ecf75033b8aac7459aed2b7be167e0b08338b9bf5ccd7dc15"
+    },
+    "DestinyFactoryConstants": {
+      "sourceFile": "traits/destiny_factory_constants.ral",
+      "sourceCodeHash": "ae36f9c79bb2dae2f5b04e628ea9f3e2eaa81835377293298a4eabf0eeabf530",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "DestinyGetters": {
+      "sourceFile": "traits/destiny_getters.ral",
+      "sourceCodeHash": "aad28c3c154c52bb3c6cf47835d2ed5fb6c7044cb0cf1124863aa554e5f22c0e",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "DestinyVault": {
+      "sourceFile": "destiny_vault.ral",
+      "sourceCodeHash": "2a98ef06c556a7259d4f5cd149e758111a3bee3018d35db66327913f12826d1e",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "51cdc3a473b06c8b0ca047086cbbaad8c27c535f369fbf6d9c3b6764d04f75c4"
+    },
+    "DualOwned": {
+      "sourceFile": "traits/dual_owned.ral",
+      "sourceCodeHash": "aa86a229419e91a925d67f755dd7cc3645dd467023c34b534c17ba53fdb9ff31",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "DummyOracle": {
+      "sourceFile": "dummy_oracle.ral",
+      "sourceCodeHash": "9287fa6330bdde532cfe7379e646bf03724707cd162b3f1bbbe49fda1bd84607",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "b69387672249a3f176c586e918693f6145693c377b6b847e8b35f172ef72244f"
+    },
+    "Fee": {
+      "sourceFile": "fee.ral",
+      "sourceCodeHash": "a14a55626c21083bc835506d89458facfde15ef5a19d7b0fe2b351350092fa4c",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "629602401b18b752f52c0b324abde281ed1ea660709c420e56969dcd67f6c906"
+    },
+    "IDIAOracle": {
+      "sourceFile": "interfaces/idia_oracle_interface.ral",
+      "sourceCodeHash": "1eb80f9176df119e6d56f5c7856399c72d356e95494f794e029e6f7734612a48",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "IFee": {
+      "sourceFile": "interfaces/fee_interface.ral",
+      "sourceCodeHash": "1d6559d011f120a2d909b3d3e6760ae8cfd659288154a3642906b8dea3e64a39",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "IFungibleToken": {
+      "sourceFile": "../../../../../../../../../../tmp/bunx-1000-@alephium/cli@latest/node_modules/@alephium/web3/std/fungible_token_interface.ral",
+      "sourceCodeHash": "62910bf11e1eeb6cb2fd468626ff606a9b06306b2b81590c3b10f6deb5966bde",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "Initialize": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "MintBear": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "MintBull": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "OracleFetcher": {
+      "sourceFile": "oracle_fetcher.ral",
+      "sourceCodeHash": "804976043ec2e024d7046600bd9c2ddb4fd71e221ca29f5b1197512f125ac0c2",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "ab46bd81226d34498944b8a13a36e2deec67985deb200f633a57ead692198eb3"
+    },
+    "Owned": {
+      "sourceFile": "traits/owned.ral",
+      "sourceCodeHash": "3915181f49e5f232fb27255b2985042c6074fcb2faad5fde99d2fd8b7c0d3b8f",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "ProxyFee": {
+      "sourceFile": "proxy_fee.ral",
+      "sourceCodeHash": "89c29aad479dedb7f0875631cb14a2c820a2aba12a29d87242155ea8e727e95b",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "c2a6e4fd380334b4aa3ca4374cd814de99d8bfdd2af85ed3a9408053f7b157b5"
+    },
+    "Redeem": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "Snapshot": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "Token": {
+      "sourceFile": "tokens/Token.ral",
+      "sourceCodeHash": "fad9022d08851b861785ebb739aaa19c816ed77a98b4d6d019522e9cb262978d",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": "0ee5de4768a11eb6aec605715b8d4c5c5ee6ba6dbb59c4c4080076570cedbbf3"
+    },
+    "UpdateProxyFeePermissions": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "WithdrawFee": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    },
+    "WithdrawProxyFee": {
+      "sourceFile": "scripts.ral",
+      "sourceCodeHash": "f6df675a8daecf6ab308e775243718da20974e8ba4cd07b04a8c4ff298e9b067",
+      "bytecodeDebugPatch": "",
+      "codeHashDebug": ""
+    }
+  }
+}

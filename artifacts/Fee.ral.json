@@ -1,0 +1,75 @@
+{
+  "version": "v3.6.4",
+  "name": "Fee",
+  "bytecode": "020411405e406c407a010102020005d39f6ce26ab416001601ac01010204004021d35c7ece9c16010e2d1702160116022b170316020c334c08ce0016001602abb4ce0013c3038d7ea4c68000a716030c334c08ce0116001603abb4ce0113c3038d7ea4c68000a7010000000103d37380b4a4ce0002010000000103d319a66b79ce0102",
+  "codeHash": "629602401b18b752f52c0b324abde281ed1ea660709c420e56969dcd67f6c906",
+  "fieldsSig": {
+    "names": [
+      "brunoAddress",
+      "phoenixAddress"
+    ],
+    "types": [
+      "Address",
+      "Address"
+    ],
+    "isMutable": [
+      false,
+      false
+    ]
+  },
+  "eventsSig": [],
+  "functions": [
+    {
+      "name": "depositFee",
+      "paramNames": [
+        "tokenId",
+        "amount"
+      ],
+      "paramTypes": [
+        "ByteVec",
+        "U256"
+      ],
+      "paramIsMutable": [
+        false,
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "withdrawFee",
+      "paramNames": [
+        "tokenId",
+        "amount"
+      ],
+      "paramTypes": [
+        "ByteVec",
+        "U256"
+      ],
+      "paramIsMutable": [
+        false,
+        false
+      ],
+      "returnTypes": []
+    },
+    {
+      "name": "getBrunoAddress",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Address"
+      ]
+    },
+    {
+      "name": "getPhoenixAddress",
+      "paramNames": [],
+      "paramTypes": [],
+      "paramIsMutable": [],
+      "returnTypes": [
+        "Address"
+      ]
+    }
+  ],
+  "constants": [],
+  "enums": []
+}

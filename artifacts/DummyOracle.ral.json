@@ -1,0 +1,60 @@
+{
+  "version": "v3.6.4",
+  "name": "DummyOracle",
+  "bytecode": "0102134022010001010207d3a0e6c2310516005ea0005602010001010003d3757677cd1600a100",
+  "codeHash": "b69387672249a3f176c586e918693f6145693c377b6b847e8b35f172ef72244f",
+  "fieldsSig": {
+    "names": [
+      "value"
+    ],
+    "types": [
+      "U256"
+    ],
+    "isMutable": [
+      true
+    ]
+  },
+  "eventsSig": [
+    {
+      "name": "Pair",
+      "fieldNames": [
+        "pair"
+      ],
+      "fieldTypes": [
+        "ByteVec"
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "getValue",
+      "paramNames": [
+        "pair"
+      ],
+      "paramTypes": [
+        "ByteVec"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": [
+        "DIAOracleValue"
+      ]
+    },
+    {
+      "name": "setValue",
+      "paramNames": [
+        "newValue"
+      ],
+      "paramTypes": [
+        "U256"
+      ],
+      "paramIsMutable": [
+        false
+      ],
+      "returnTypes": []
+    }
+  ],
+  "constants": [],
+  "enums": []
+}
